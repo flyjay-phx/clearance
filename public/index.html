@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clearance — 학생 조종사 비행 준비 에이전트</title>
+<meta name="description" content="출발·도착 공항과 시각을 넣으면 에이전트가 기상·측풍·개인 기준·FAA 규정을 확인해 Go / No-Go 브리핑을 만들고 조종사의 승인을 기다립니다. 학습용 프로젝트.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23111A2B'/%3E%3Cpath d='M9.5 16.5l4.5 4.5 9-10' fill='none' stroke='%23F5B544' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="/" data-link style="text-decoration:none">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#111A2B" stroke="#2A3A58"/><path d="M16 4v24" stroke="#5D6A82" stroke-width="2" stroke-dasharray="3 3"/><path d="M9.5 16.5l4.5 4.5 9-10" fill="none" stroke="#F5B544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Clearance <small>비행 준비 에이전트</small>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/" data-link data-nav="new">새 비행</a>
+      <a href="/runs" data-link data-nav="runs">실행 기록</a>
+    </nav>
+    <div class="sp"></div>
+    <span class="utc" id="utc">—</span>
+  </header>
+  <main id="view" class="view" aria-live="polite"></main>
+  <footer class="foot">
+    <span>학습용 · 최종 판단은 조종사(PIC)와 교관</span>
+    <span>기상 aviationweather.gov · 규정 eCFR</span>
+    <span>Main Quest 5 · AIFFEL 에이전트 3기</span>
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

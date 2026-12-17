@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+fixtures/recorded-*.json
+*.bak
+*.log
+.DS_Store
