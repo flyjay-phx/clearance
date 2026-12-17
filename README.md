@@ -4,7 +4,7 @@
 >
 > 원칙: **계산은 코드, 해석은 AI, 검사는 다시 코드.** 판정은 코드가 정하고 AI는 바꿀 수 없습니다.
 
-- **배포 주소:** (배포 후 추가) — 첫 접속은 서버가 깨어나느라 30초쯤 걸릴 수 있습니다
+- **배포 주소:** https://clearance-gt3e.onrender.com — 첫 접속은 서버가 깨어나느라 30초쯤 걸릴 수 있습니다
 - **기획서:** [PRD.md](PRD.md) · **디자인 시안:** [design/mockup.html](design/mockup.html)
 - AIFFEL 에이전트 3기 Main Quest 5 (내 도메인 에이전틱 워크플로 서비스)
 
