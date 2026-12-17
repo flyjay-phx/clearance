@@ -169,12 +169,7 @@ export class Orchestrator {
       (run.cache ||= {})[key] = result;
       this.#step(run, { actor: call.name, kind: 'tool', name: call.name, why, input: call.args, output: short(result), ms: Date.now() - t, badge: badgeOf(call.name, result) });
       // ⓗ1: 출발·도착 공항을 못 찾으면 사람에게 묻고 멈춘다
-      if (call.name === 'get_airport' && result.unknown?.some((x) => x === run.plan.dep || x === run.plan.arr)) {
-        run.state = 'waiting_human';
-        run.phase = 'input';
-        run.question = { kind: 'input', text: `공항 ${result.unknown.join(', ')}을(를) 찾지 못했습니다. 코드를 확인해 새로 시작해 주세요.` };
-        this.#step(run, { actor: 'orchestrator', kind: 'human', name: '입력 확인 (ⓗ1)', why: run.question.text, badge: 'human' });
-      }
+      if (call.name === 'get_airport' && result.unknown?.some((x) => x === run.plan.dep || x === run.plan.arr)) this.#askInput(run, result.unknown);
       return { result };
     } catch (e) {
       this.#step(run, { actor: call.name, kind: 'tool', name: call.name, why, input: call.args, error: e.message, ms: Date.now() - t, badge: 'error' });
@@ -196,6 +191,8 @@ export class Orchestrator {
     if (!ctx.route) await this.#fill(run, 'get_route_hazards', {});
     if (!ctx.daylight) await this.#fill(run, 'compute_daylight_fuel', {});
     if (!ctx.check || ctx.dirty) await this.#fill(run, 'check_minimums', {});
+    // 조건부·No-Go인데 규정을 한 번도 안 찾았으면 서버가 찾는다 (평가 N01·N04·N08·A03에서 찾음: 근거 없는 브리핑, 지어낸 인용)
+    if (ctx.check && ctx.check.verdict !== 'GO' && !ctx.regs.length) await this.#fill(run, 'search_regulations', { query: regQuery(ctx.check.flagged) });
     run.phase = 'writing';
     this.#save(run);
   }
@@ -206,6 +203,8 @@ export class Orchestrator {
       if (DATA_TOOLS.has(name)) run.ctx.dirty = true;
       if (name === 'check_minimums') run.ctx.dirty = false;
       this.#step(run, { actor: 'orchestrator', kind: 'code', name, why: 'Planner가 부르지 않았거나 뒤에 자료가 바뀌어 서버가 보충', input: args, output: short(result), ms: Date.now() - t, badge: 'backfill' });
+      // ⓗ1: 서버가 보충한 경우에도 출발·도착 공항을 못 찾으면 멈추고 묻는다 (평가 I01에서 찾음)
+      if (name === 'get_airport' && result.unknown?.some((x) => x === run.plan.dep || x === run.plan.arr)) this.#askInput(run, result.unknown);
     } catch (e) {
       this.#step(run, { actor: 'orchestrator', kind: 'code', name, input: args, error: e.message, ms: Date.now() - t, badge: 'error' });
       if (name === 'check_minimums') throw e;
@@ -262,6 +261,13 @@ export class Orchestrator {
     run.state = 'waiting_human';
     run.question = { kind: 'decision', verdict: run.ctx.check.verdict, text: '브리핑을 보고 결정해 주세요.' };
     this.#step(run, { actor: 'orchestrator', kind: 'human', name: '조종사 승인 대기 (ⓗ2)', why: `코드 판정 ${run.ctx.check.verdict}`, badge: 'human' });
+    this.#save(run);
+  }
+  #askInput(run, unknown) {
+    run.state = 'waiting_human';
+    run.phase = 'input';
+    run.question = { kind: 'input', text: `공항 ${unknown.join(', ')}을(를) 찾지 못했습니다. 코드를 확인해 새로 시작해 주세요.` };
+    this.#step(run, { actor: 'orchestrator', kind: 'human', name: '입력 확인 (ⓗ1)', why: run.question.text, badge: 'human' });
     this.#save(run);
   }
   #tableOnly(run, why) {
@@ -350,6 +356,20 @@ export function signBrief(store, token, { action, memo = '', name = '', minimums
 }
 
 // Writer·Reviewer·Checker가 같이 보는 사실 묶음
+// 걸린 항목 → 규정 검색어 (영어, faa-regs BM25)
+const REG_QUERY = [
+  [/LEGAL|CEILING|VISIB|CAT|ENROUTE/, 'VFR weather minimums visibility cloud clearance'],
+  [/XWIND|GUST|SPREAD|VRB/, 'student pilot solo crosswind limitations endorsement'],
+  [/DAYLIGHT|NIGHT|SUNSET/, 'student pilot solo night flight limitations'],
+  [/FUEL/, 'VFR fuel requirements reserve'],
+  [/TS|ICE|PIREP|SIGMET|AIRMET|ROUTE/, 'preflight action weather reports forecasts hazards'],
+];
+export function regQuery(flagged = []) {
+  const codes = flagged.filter((i) => i.level !== 'GO').map((i) => i.code).join(' ');
+  const hit = REG_QUERY.find(([re]) => re.test(codes));
+  return hit ? hit[1] : 'preflight action weather reports forecasts';
+}
+
 export function buildFacts(ctx) {
   const pickSnap = (s) => s && { source: s.source, change: s.change, when: s.from ? new Date(s.from).toISOString() : null, until: s.to ? new Date(s.to).toISOString() : null, category: s.category, windDirTrue: s.windDirTrue, windKt: s.windKt, gustKt: s.gustKt, visSm: s.visSm, ceilingFt: s.ceilingFt, runway: s.runway?.id, crossKt: s.worstCrossKt, formula: s.formula, windToken: s.windToken };
   const p = ctx.plan;

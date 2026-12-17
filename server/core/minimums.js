@@ -112,6 +112,8 @@ export function checkMinimums({ conditions = [], route = null, daylight = null, 
 
   // B: 경로 위험
   if (route) {
+    // 확인하지 못한 것은 Go의 근거가 될 수 없다 (평가 F04에서 찾음)
+    if (route.unavailable?.length) items.push({ code: 'ROUTE_UNCHECKED', field: 'route', value: route.unavailable.join(','), status: 'missing', level: 'CONDITIONAL', text: `경로 위험 자료를 받지 못함 (${route.unavailable.join(', ')}) — 공식 브리핑으로 직접 확인` });
     for (const a of route.advisories || []) {
       if (!a.intersects) continue;
       const sig = a.type === 'SIGMET' || a.type === 'CONVECTIVE';

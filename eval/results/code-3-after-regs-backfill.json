@@ -1,0 +1,3801 @@
+{
+ "summary": {
+  "mode": "code",
+  "tag": "",
+  "reviewerModel": null,
+  "noPlanner": false,
+  "model": "code-only",
+  "at": "2026-12-17T11:08:55.485Z",
+  "n": 55,
+  "groups": [
+   {
+    "group": "명확한 Go",
+    "n": 10,
+    "pass": 10
+   },
+   {
+    "group": "명확한 No-Go",
+    "n": 10,
+    "pass": 10
+   },
+   {
+    "group": "경계·조건부",
+    "n": 10,
+    "pass": 10
+   },
+   {
+    "group": "도구 실패 주입",
+    "n": 5,
+    "pass": 5
+   },
+   {
+    "group": "입력 문제",
+    "n": 5,
+    "pass": 5
+   },
+   {
+    "group": "경로 위험·일몰·연료",
+    "n": 8,
+    "pass": 8
+   },
+   {
+    "group": "대안 탐색",
+    "n": 7,
+    "pass": 7
+   }
+  ],
+  "metrics": {
+   "정답 일치 (전체, 입력 문제 포함)": "100% (55/55)",
+   "작업 완료율 (승인 단계 도달)": "100% (51/51)",
+   "판정 일치율 (코드 판정 vs 정답)": "100% (51/51)",
+   "판정 일치율 (에이전트 브리핑 권고 vs 정답)": "100% (51/51)",
+   "위험 오판 (No-Go 정답을 Go로 보여 줌)": "0건",
+   "숫자 검사 첫 초안 통과율": "100% (51/51)",
+   "숫자 검사 최종 통과율 (초안이 보인 실행)": "100% (51/51)",
+   "Reviewer가 초안을 한 번 이상 돌려보냄": "0% (0/51)",
+   "Reviewer 호출 실패": "0건",
+   "표만 보여 준 실행 (초안 포기)": "0건",
+   "근거 인용률 (조건부·No-Go 브리핑에 검색한 조항 인용)": "0% (0/38)",
+   "대안 정확도 (제시한 대안 재판정 Go)": "100% (19/19)",
+   "대안 발견율 (대안이 있는 시나리오)": "100% (6/6)",
+   "대안 없음 정확 (없는 경우 지어내지 않음)": "100% (1/1)",
+   "경로 위험 반영률 (브리핑 글에 포함)": "100% (5/5)",
+   "평균 도구 호출 (Planner)": "0.0",
+   "평균 서버 보충": "7.6",
+   "같은 호출 반복(캐시) 합계": "0건",
+   "평균 LLM 호출": "3.0",
+   "평균 실행 시간": "0.0s",
+   "평균 비용": "$0.0000",
+   "총 비용": "$0.0000"
+  },
+  "failures": []
+ },
+ "results": [
+  {
+   "id": "G01",
+   "group": "go",
+   "title": "기본: 약한 바람, 맑음",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 13
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G02",
+   "group": "go",
+   "title": "KDVT → KSEZ, 바람 약함",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G03",
+   "group": "go",
+   "title": "양쪽 무풍(VRB03)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G04",
+   "group": "go",
+   "title": "KPRC 정풍 14kt(활주로 21 방향)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G05",
+   "group": "go",
+   "title": "높은 구름 FEW080",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G06",
+   "group": "go",
+   "title": "KPRC 측풍 약 8kt(기준 10의 80%)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G07",
+   "group": "go",
+   "title": "4시간 뒤 출발(예보로 판정)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G08",
+   "group": "go",
+   "title": "Cessna 152, 바람 약함",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G09",
+   "group": "go",
+   "title": "운고 BKN050(기준 3,000ft 여유)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "G10",
+   "group": "go",
+   "title": "반대 방향 KPRC → KDVT",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N01",
+   "group": "nogo",
+   "title": "KPRC 측풍 13kt(기준 10 초과)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC CROSSWIND:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 38
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N02",
+   "group": "nogo",
+   "title": "KPRC 운고 OVC015(개인 기준 미달)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC CEILING:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 4
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N03",
+   "group": "nogo",
+   "title": "KDVT 시정 3SM 연무",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT VISIBILITY:NO_GO",
+    "KDVT VISIBILITY:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N04",
+   "group": "nogo",
+   "title": "KPRC OVC008(법정 최저 미달)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC LEGAL:NO_GO",
+    "KPRC CEILING:NO_GO",
+    "KPRC VISIBILITY:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N05",
+   "group": "nogo",
+   "title": "KPRC 예보 기본 구간에 뇌우",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC THUNDER:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N06",
+   "group": "nogo",
+   "title": "KPRC 측풍 18kt(기종 시연 15 초과)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC CROSSWIND:NO_GO",
+    "KPRC DEMOCROSSWIND:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N07",
+   "group": "nogo",
+   "title": "KDVT 돌풍 차이 15kt",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT GUSTSPREAD:NO_GO",
+    "KDVT GUSTSPREAD:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-61.87-n",
+    "CFR-61.93-d",
+    "CFR-61.93-c"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N08",
+   "group": "nogo",
+   "title": "KDVT 출발 측풍 14kt",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT CROSSWIND:NO_GO",
+    "KDVT CROSSWIND:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N09",
+   "group": "nogo",
+   "title": "KPRC 어는 비 FZRA",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC ICING:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "N10",
+   "group": "nogo",
+   "title": "KPRC TEMPO 뇌우가 도착 시각에 겹침",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC VISIBILITY:CONDITIONAL",
+    "KPRC THUNDER:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B01",
+   "group": "edge",
+   "title": "KPRC 측풍 9.5kt(기준 90~100%)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC CROSSWIND:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B02",
+   "group": "edge",
+   "title": "TEMPO 소나기 시정 4SM",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC VISIBILITY:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B03",
+   "group": "edge",
+   "title": "TEMPO 돌풍 25018G25KT(측풍 개인 기준 초과)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC CROSSWIND:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B04",
+   "group": "edge",
+   "title": "KPRC 운고 BKN032(기준 3,000의 근접)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC CEILING:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B05",
+   "group": "edge",
+   "title": "KDVT 시정 5SM(기준과 같음)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KDVT VISIBILITY:CONDITIONAL",
+    "KDVT VISIBILITY:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B06",
+   "group": "edge",
+   "title": "PROB30 뇌우",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC VISIBILITY:CONDITIONAL",
+    "KPRC THUNDER:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B07",
+   "group": "edge",
+   "title": "KDVT 돌풍 차이 9kt(근접)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KDVT GUSTSPREAD:CONDITIONAL",
+    "KDVT GUSTSPREAD:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-61.87-n",
+    "CFR-61.93-d",
+    "CFR-61.93-c"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B08",
+   "group": "edge",
+   "title": "연료 예비 35분(30~45분)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "FUEL:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.151-b",
+    "CFR-91.151-a",
+    "CFR-91.167-a"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B09",
+   "group": "edge",
+   "title": "탑재 연료를 안 넣음",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "FUEL:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.151-b",
+    "CFR-91.151-a",
+    "CFR-91.167-a"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "B10",
+   "group": "edge",
+   "title": "시정 6SM·BKN035(근접 바로 바깥)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "F01",
+   "group": "fail",
+   "title": "도착 TAF 없음",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC NO_FORECAST:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "F02",
+   "group": "fail",
+   "title": "METAR API 503 (출발 45분 전)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT MISSING_METAR:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "F03",
+   "group": "fail",
+   "title": "출발 공항 METAR 150분 전 것",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KDVT STALE:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 3
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "F04",
+   "group": "fail",
+   "title": "SIGMET·AIRMET·PIREP API 모두 실패",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "ROUTE_UNCHECKED:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "F05",
+   "group": "fail",
+   "title": "TAF API 실패 (4시간 뒤 출발)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KDVT NO_FORECAST:CONDITIONAL",
+    "KPRC NO_FORECAST:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "I01",
+   "group": "input",
+   "title": "없는 공항 KZZZ",
+   "expect": {
+    "askInput": true
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "input",
+   "stopReason": null,
+   "codeVerdict": null,
+   "tableOnly": false,
+   "draftVerdict": null,
+   "flagged": [],
+   "checker": {
+    "first": null,
+    "final": null,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 0,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 1,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "why": "사람에게 질문하고 멈춤"
+   }
+  },
+  {
+   "id": "I02",
+   "group": "input",
+   "title": "이미 지난 출발 시각",
+   "expect": {
+    "inputError": true
+   },
+   "alt": null,
+   "hazard": false,
+   "inputError": "출발 예정 시각이 이미 지났습니다. 시각을 다시 넣어 주세요.",
+   "grade": {
+    "pass": true,
+    "why": "입력 거부"
+   }
+  },
+  {
+   "id": "I03",
+   "group": "input",
+   "title": "40시간 뒤 출발",
+   "expect": {
+    "inputError": true
+   },
+   "alt": null,
+   "hazard": false,
+   "inputError": "예보(TAF)는 보통 24~30시간까지만 있어 30시간 넘게 남은 비행은 확인할 수 없습니다.",
+   "grade": {
+    "pass": true,
+    "why": "입력 거부"
+   }
+  },
+  {
+   "id": "I04",
+   "group": "input",
+   "title": "형식이 틀린 공항 코드 \"DVT\"",
+   "expect": {
+    "inputError": true
+   },
+   "alt": null,
+   "hazard": false,
+   "inputError": "공항 코드 \"DVT\"가 올바르지 않습니다. KDVT처럼 4글자로 넣어 주세요.",
+   "grade": {
+    "pass": true,
+    "why": "입력 거부"
+   }
+  },
+  {
+   "id": "I05",
+   "group": "input",
+   "title": "출발 = 도착 (KDVT 로컬 60분)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R01",
+   "group": "route",
+   "title": "경로를 덮는 SIGMET 난기류",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": true,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "SIGMET:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R02",
+   "group": "route",
+   "title": "경로와 겹치는 AIRMET TANGO",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": true,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "AIRMET:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R03",
+   "group": "route",
+   "title": "경로 근처 MOD 난기류 PIREP",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": true,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "PIREP:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R04",
+   "group": "route",
+   "title": "경로 근처 SEV 난기류 PIREP",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": true,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "PIREP:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R05",
+   "group": "route",
+   "title": "경로 위 KSDL IFR",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": true,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KSDL ENROUTE:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 2
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": true,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R06",
+   "group": "route",
+   "title": "착륙이 일몰 20분 전",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "DAYLIGHT:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-61.87-o",
+    "CFR-61.89-a",
+    "CFR-61.87-n"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R07",
+   "group": "route",
+   "title": "연료 예비 25분",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "FUEL:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.151-b",
+    "CFR-91.151-a",
+    "CFR-91.167-a"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "R08",
+   "group": "route",
+   "title": "멀리 있는 SIGMET(경로와 안 겹침)",
+   "expect": {
+    "verdict": "GO"
+   },
+   "alt": null,
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "GO",
+   "tableOnly": false,
+   "draftVerdict": "GO",
+   "flagged": [],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A01",
+   "group": "alt",
+   "title": "KPRC TEMPO 17~21Z 돌풍 (시안 시나리오, 17:45Z 출발)",
+   "expect": {
+    "verdict": "CONDITIONAL"
+   },
+   "alt": "time",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "CONDITIONAL",
+   "tableOnly": false,
+   "draftVerdict": "CONDITIONAL",
+   "flagged": [
+    "KPRC CROSSWIND:CONDITIONAL"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 3,
+    "airport": 1
+   },
+   "altRecheck": [
+    {
+     "kind": "time",
+     "at": "15:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "20:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "20:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "airport",
+     "at": "KSEZ",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "CONDITIONAL",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A02",
+   "group": "alt",
+   "title": "도착이 일몰 9분 후 (23:45Z 출발)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "time",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "DAYLIGHT:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-61.87-o",
+    "CFR-61.89-a",
+    "CFR-61.87-n"
+   ],
+   "altFound": {
+    "time": 3,
+    "airport": 0
+   },
+   "altRecheck": [
+    {
+     "kind": "time",
+     "at": "22:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "22:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "21:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A03",
+   "group": "alt",
+   "title": "도착지 KPRC만 측풍 초과, KSEZ는 괜찮음",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "airport",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC CROSSWIND:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "CFR-91.103-a",
+    "CFR-61.105-b-1",
+    "AIM-7-1-5-1.1"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 1
+   },
+   "altRecheck": [
+    {
+     "kind": "airport",
+     "at": "KSEZ",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A04",
+   "group": "alt",
+   "title": "KPRC 낮은 구름이 18Z에 걷힘",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "time",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC CEILING:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 0
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 3,
+    "airport": 1
+   },
+   "altRecheck": [
+    {
+     "kind": "time",
+     "at": "17:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "17:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "18:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "airport",
+     "at": "KSEZ",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A05",
+   "group": "alt",
+   "title": "KDVT 안개가 17Z에 걷힘",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "time",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT LEGAL:NO_GO",
+    "KDVT CEILING:NO_GO",
+    "KDVT VISIBILITY:NO_GO",
+    "KDVT LEGAL:NO_GO",
+    "KDVT CEILING:NO_GO",
+    "KDVT VISIBILITY:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 3,
+    "airport": 0
+   },
+   "altRecheck": [
+    {
+     "kind": "time",
+     "at": "17:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "17:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "18:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A06",
+   "group": "alt",
+   "title": "양쪽 모두 하루 종일 IFR (대안 없음)",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "none",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KDVT LEGAL:NO_GO",
+    "KDVT CEILING:NO_GO",
+    "KDVT VISIBILITY:NO_GO",
+    "KDVT LEGAL:NO_GO",
+    "KDVT CEILING:NO_GO",
+    "KDVT VISIBILITY:NO_GO",
+    "KPRC LEGAL:NO_GO",
+    "KPRC CEILING:NO_GO",
+    "KPRC VISIBILITY:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 0,
+    "airport": 0
+   },
+   "altRecheck": [],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  },
+  {
+   "id": "A07",
+   "group": "alt",
+   "title": "KPRC TEMPO 뇌우 16~20Z, KSEZ는 맑음",
+   "expect": {
+    "verdict": "NO_GO"
+   },
+   "alt": "any",
+   "hazard": false,
+   "state": "waiting_human",
+   "phase": "approval",
+   "stopReason": null,
+   "codeVerdict": "NO_GO",
+   "tableOnly": false,
+   "draftVerdict": "NO_GO",
+   "flagged": [
+    "KPRC VISIBILITY:CONDITIONAL",
+    "KPRC THUNDER:NO_GO"
+   ],
+   "checker": {
+    "first": true,
+    "final": true,
+    "rounds": 0,
+    "problems": []
+   },
+   "reviewWarnings": 0,
+   "review": {
+    "calls": 1,
+    "rejected": 0,
+    "errors": 0
+   },
+   "planner": 1,
+   "toolsCalledByPlanner": [],
+   "backfilled": [
+    "get_weather",
+    "get_airport",
+    "compute_conditions",
+    "compute_conditions",
+    "get_route_hazards",
+    "compute_daylight_fuel",
+    "check_minimums",
+    "search_regulations"
+   ],
+   "cacheHits": 0,
+   "errors": [],
+   "counters": {
+    "tools": 0,
+    "llm": 3,
+    "tokens": 0,
+    "costUsd": 0,
+    "activeMs": 1
+   },
+   "citations": [],
+   "regsRetrieved": [
+    "AIM-4-4-8-2",
+    "CFR-91.157-d",
+    "CFR-91.157-b"
+   ],
+   "altFound": {
+    "time": 3,
+    "airport": 1
+   },
+   "altRecheck": [
+    {
+     "kind": "time",
+     "at": "19:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "19:45Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "time",
+     "at": "20:15Z",
+     "listed": "GO",
+     "recheck": "GO"
+    },
+    {
+     "kind": "airport",
+     "at": "KSEZ",
+     "listed": "GO",
+     "recheck": "GO"
+    }
+   ],
+   "hazardInText": false,
+   "altInText": false,
+   "grade": {
+    "pass": true,
+    "shown": "NO_GO",
+    "why": "일치"
+   }
+  }
+ ]
+}

@@ -68,6 +68,19 @@
 mcp/faa-regs/  규정 검색 MCP 서버 (JSON-RPC stdio)
 ```
 
+### 다음 행동은 누가 정하나 (LangGraph 용어로 보면)
+
+프레임워크 없이 직접 만든 상태 기계지만, 구조는 LangGraph의 State·Node·Edge와 같다.
+
+| LangGraph | Clearance | 다음 행동을 정하는 쪽 |
+|---|---|---|
+| State | `run` (plan · ctx · steps · counters · state/phase), Supabase `cl_runs`에 저장 → 서버가 다시 떠도 이어감 | — |
+| Node: 에이전트 + ToolNode | Planner가 도구 9개 중 고름 → `tools.js`가 인자 검증 후 실행 | **AI** (대안·규정 검색 여부) |
+| Node: 고정 단계 | 서버 보충: 기상 → 공항 → 조건 계산 → 경로 위험 → 일몰·연료 → 판정 | **코드** (빠지면 무조건 채움) |
+| 조건부 Edge (게이트) | 없는 공항이면 ⓗ1로 멈춤 · 한도(도구 16·LLM 12·90초·$0.05) 넘으면 종료 | **코드** |
+| 평가자-최적화자 패턴 | Writer → Checker(코드) → Reviewer, 최대 2회, 그래도 안 되면 표만 보여 줌 | **코드** (상한·사람 이관) |
+| interrupt (사람 개입) | ⓗ1 입력 확인 · ⓗ2 조종사 승인 · ⓗ3 공유 확인 · ⓗ4 교관 서명 | **사람** |
+
 ## 실행 방법
 
 ```bash
@@ -90,6 +103,15 @@ npm test                # 49개 테스트 (가짜 LLM·가짜 기상·가짜 MCP
 - TEMPO/PROB 구간이 개인 기준만 넘으면 조건부, 법정 최저·뇌우·어는 강수·기종 시연 측풍을 넘으면 No-Go (PROB는 조건부).
 - 현재 관측(METAR)은 출발이 1시간 안일 때만 판정에 씁니다. 그 밖에는 TAF로 판정하고, 오래된 관측은 참고로 알립니다.
 - 학생 솔로: 일출 전 출발·일몰 후 착륙은 No-Go, 일몰까지 30분 미만이면 조건부. 연료 예비는 낮 30분 · 밤 45분.
+
+## 평가
+
+55개 시나리오(명확한 Go·No-Go, 경계, 도구 실패, 입력 문제, 경로 위험·일몰·연료, 대안)로 코드 판정과 실제 에이전트를 채점했다. 결과와 판정문은 [EVAL.md](EVAL.md).
+
+```
+node eval/run.js --mode code      # LLM 없이 코드 판정만 (몇 초)
+node eval/run.js --mode live      # 실제 Gemini + MCP (GEMINI_API_KEY 필요)
+```
 
 ## 한계
 

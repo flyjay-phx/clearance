@@ -27,7 +27,7 @@ export const catChip = (c) => (c ? `<span class="chip cat-${esc(c)}">${esc(c)}</
 export const CODE_KO = {
   CROSSWIND: '측풍', DEMOCROSSWIND: '기종 시연 측풍', CEILING: '운고', VISIBILITY: '시정', GUSTSPREAD: '돌풍 차이', LEGAL: '법정 최저(91.155)', THUNDER: '뇌우', ICING: '어는 강수',
   MISSING_METAR: '관측 없음', STALE: '오래된 관측', NO_FORECAST: '예보 없음', DENSITY_ALT: '밀도 고도', DAYLIGHT: '일몰', FUEL: '연료 예비',
-  AIRMET: 'AIRMET', SIGMET: 'SIGMET', CONVECTIVE: '대류 SIGMET', PIREP: 'PIREP', ENROUTE: '경로 위 관측',
+  AIRMET: 'AIRMET', SIGMET: 'SIGMET', CONVECTIVE: '대류 SIGMET', PIREP: 'PIREP', ENROUTE: '경로 위 관측', ROUTE_UNCHECKED: '경로 위험 확인 못함',
 };
 export const LEVEL_COLOR = { GO: 'var(--go)', CONDITIONAL: 'var(--cond)', NO_GO: 'var(--nogo)' };
 

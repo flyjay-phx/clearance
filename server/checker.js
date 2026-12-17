@@ -6,7 +6,8 @@ function collect(value, nums, times) {
   if (value == null) return;
   if (typeof value === 'number') { addNum(nums, value); return; }
   if (typeof value === 'string') {
-    for (const m of value.matchAll(/-?\d+(?:\.\d+)?/g)) addNum(nums, Number(m[0]));
+    // 7,500처럼 쉼표 있는 숫자는 하나로 읽는다 (평가 R03에서 7과 500으로 쪼개져 맞는 초안이 거부됨)
+    for (const m of value.matchAll(/-?\d{1,3}(?:,\d{3})+|-?\d+(?:\.\d+)?/g)) addNum(nums, Number(m[0].replace(/,/g, '')));
     for (const m of value.matchAll(/T(\d{2}):(\d{2})/g)) times.add(`${m[1]}${m[2]}`);
     for (const m of value.matchAll(TIME_RE)) times.add(`${m[1]}${m[2]}`);
     // METAR·TAF 원문 조각: 25018G25KT → 250·18·25, FEW080 → 8000, 1517/1521 → 17·21시

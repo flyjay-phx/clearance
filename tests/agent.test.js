@@ -140,7 +140,7 @@ test('Planner가 아무 도구도 안 부르면 서버가 필수 계산을 보�
     const run = await settle(store, orch.start(INPUT).id);
     assert.equal(run.ctx.check.verdict, 'CONDITIONAL');
     const filled = run.steps.filter((x) => x.badge === 'backfill').map((x) => x.name);
-    assert.deepEqual(filled, ['get_weather', 'get_airport', 'compute_conditions', 'compute_conditions', 'get_route_hazards', 'compute_daylight_fuel', 'check_minimums']);
+    assert.deepEqual(filled, ['get_weather', 'get_airport', 'compute_conditions', 'compute_conditions', 'get_route_hazards', 'compute_daylight_fuel', 'check_minimums', 'search_regulations']); // 조건부라 규정 검색도 보충
   } finally { done(); }
 });
 
