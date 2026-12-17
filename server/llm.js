@@ -31,7 +31,12 @@ export class Gemini {
       if ((res.status === 503 || res.status === 500) && attempt === 0) { await new Promise((r) => setTimeout(r, 1500)); continue; }
       break;
     }
-    if (res.status === 429) throw new AiError('AI 사용량 한도에 걸렸습니다. 1분쯤 뒤 다시 시도해 주세요.', 429);
+    if (res.status === 429) {
+      // 분당 한도와 하루 한도를 구분한다 (12/17 평가 뒤 배포본에서 하루 한도인데 "1분 뒤"로 안내한 것을 고침)
+      const t = await res.text().catch(() => '');
+      const daily = /PerDay/i.test(t);
+      throw new AiError(daily ? 'AI 하루 무료 사용량을 다 썼습니다. 내일 다시 시도해 주세요. 판정 표는 코드가 계산해 그대로 정확합니다.' : 'AI 사용량 한도에 걸렸습니다. 1분쯤 뒤 다시 시도해 주세요.', 429);
+    }
     if (!res.ok) {
       const t = await res.text().catch(() => '');
       throw new AiError(`AI 서버 오류 (${res.status})${t.includes('API key') ? ': 키를 확인해 주세요' : ''}`);

@@ -57,7 +57,7 @@ function liveLlm() {
   const retry = (fn) => async (...a) => {
     for (let i = 0; ; i++) {
       try { return await fn(...a); } catch (e) {
-        if (e.status === 429 && i < 4) { process.stdout.write(' [429 대기]'); await sleep(20000 * (i + 1)); continue; }
+        if (e.status === 429 && i < 4 && !e.message.includes('하루')) { process.stdout.write(' [429 대기]'); await sleep(20000 * (i + 1)); continue; }
         throw e;
       }
     }

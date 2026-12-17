@@ -76,3 +76,12 @@ test('평가 세트 55개: 코드 판정이 사람이 정한 정답과 모두 �
   }
   assert.deepEqual(bad, []);
 });
+
+test('Gemini 429: 하루 한도면 "내일", 분당 한도면 "1분 뒤"로 안내', async () => {
+  const { Gemini } = await import('../server/llm.js');
+  const fake = (body) => async () => new Response(body, { status: 429 });
+  const day = new Gemini({ apiKey: 'x', fetchImpl: fake('{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}') });
+  await assert.rejects(day.json({ system: 's', prompt: 'p', schema: {} }), /하루/);
+  const min = new Gemini({ apiKey: 'x', fetchImpl: fake('{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}') });
+  await assert.rejects(min.json({ system: 's', prompt: 'p', schema: {} }), /1분/);
+});
