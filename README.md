@@ -108,6 +108,10 @@ npm test                # 49개 테스트 (가짜 LLM·가짜 기상·가짜 MCP
 
 55개 시나리오(명확한 Go·No-Go, 경계, 도구 실패, 입력 문제, 경로 위험·일몰·연료, 대안)로 코드 판정과 실제 에이전트를 채점했다. 결과와 판정문은 [EVAL.md](EVAL.md).
 
+- 정답 일치: 코드 판정 55/55, 실제 에이전트 55/55, **위험 오판(No-Go를 Go로) 0건**
+- 세팅 비교(모델·검토 모델·Planner 유무, 같은 18개): 판정은 모두 같고, Planner를 빼면 5배 빠르지만 대안을 하나도 못 찾음 → Planner 유지
+- 배포 URL 수용 기준: 승인 우회 불가·재시작 뒤 재개·교관 기준 잠금 확인 (EVAL 7장)
+
 ```
 node eval/run.js --mode code      # LLM 없이 코드 판정만 (몇 초)
 node eval/run.js --mode live      # 실제 Gemini + MCP (GEMINI_API_KEY 필요)

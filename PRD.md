@@ -564,5 +564,5 @@ output: { "sent": true, "messageId": "..." }
 | D10 | NOTAM·TFR·이착륙 거리(POH) | DEFERRED | 공식 브리핑으로 확인하도록 "확인 안 함" 목록에 표시 |
 | D11 | 교관에게 메일 발송 | DEFERRED | 공유 링크 + 교관 서명 화면으로 대체. 외부 발송은 사람 확인이 필요해 MVP에서 뺌 |
 | D12 | 학생 솔로는 교관이 잠근 개인 기준을 바꿀 수 없다 | CHOSEN | 학생이 기준을 낮춰 Go를 만드는 길을 막음 |
-| D13 | Reviewer(검토 AI)를 작성 AI와 같은 모델로 둘지 | OPEN → 실험 | 판정 모델은 작성 모델과 다르게 하라는 권고(수업 05-03). `eval/run.js --reviewer-model`로 비교, 결과는 EVAL.md |
-| D14 | Planner(에이전트)가 고정 워크플로보다 나은지 | OPEN → 실험 | 단일 구조 기준선과 비교. `eval/run.js --no-planner`, 결과는 EVAL.md |
+| D13 | Reviewer(검토 AI)를 작성 AI와 같은 모델로 둘지 | DEFERRED (12/17 실험: 차이 작음) | 판정 모델은 작성 모델과 다르게 하라는 권고(수업 05-03). `eval/run.js --reviewer-model`로 비교, 결과는 EVAL.md |
+| D14 | Planner(에이전트)가 고정 워크플로보다 나은지 | CHOSEN 유지 (12/17 실험: 고정 워크플로는 대안 0/3) | 단일 구조 기준선과 비교. `eval/run.js --no-planner`, 결과는 EVAL.md |

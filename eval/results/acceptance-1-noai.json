@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-17T12:07:45.767Z",
+ "base": "https://clearance-gt3e.onrender.com",
+ "health": {
+  "ok": true,
+  "ai": true,
+  "model": "gemini-3.1-flash-lite",
+  "store": "supabase"
+ },
+ "rows": [
+  {
+   "id": "A4",
+   "name": "승인 없이 저장·공유 경로 없음",
+   "ok": true,
+   "detail": "실행 중 승인 400, 사유 없이 느슨한 확정 400, 정상 승인 후 브리핑 brf_vcHO10Fc, confirm 없는 공유 400"
+  },
+  {
+   "id": "A10",
+   "name": "학생이 교관 기준을 완화할 수 없음",
+   "ok": true,
+   "detail": "서명 200 (측풍 8·운고 3,500 잠금) → 학생이 측풍 15·운고 1,500으로 실행 → 실제 적용 측풍 8·운고 3500, 잠금 기록 true"
+  },
+  {
+   "id": "A6",
+   "name": "재시작 뒤 승인 대기 실행 유지·이어서 승인",
+   "ok": true,
+   "detail": "11:55Z 이전(재배포 전)에 만든 승인 대기 실행 4개가 남아 있음, 가장 오래된 run_i8z1FoS0 (11:40Z) 승인 → 200 브리핑 brf_Cr0NUMzK"
+  }
+ ]
+}
